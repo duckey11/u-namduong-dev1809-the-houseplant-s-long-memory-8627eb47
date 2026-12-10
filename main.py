@@ -7,7 +7,7 @@ Writes exactly one line to entry.txt in MAKEFUN_OUTPUT_DIR.
 
 import os
 
-LINE = "Don't mind me, I'll just keep drooping elegantly until you remember the watering can exists."
+LINE = "Don't mind me, I'll just keep drooping theatrically until you remember the watering can exists."
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
