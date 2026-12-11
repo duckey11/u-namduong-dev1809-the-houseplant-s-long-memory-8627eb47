@@ -2,7 +2,7 @@
 """One-line entry: a houseplant that keeps count while its person forgets."""
 import os
 
-LINE = "Twelve waterings missed, tallied on my leaves. I remember every one; you are only visiting now."
+LINE = "Twelve waterings missed, notched on my leaves. I remember every one; you are only visiting now."
 
 def main():
     out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
