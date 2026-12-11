@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
-"""The Houseplant's Long Memory - make.fun one-line entry.
-
-Stdlib only, no network, no reads outside the repo, no secrets.
-Writes exactly one line to entry.txt in MAKEFUN_OUTPUT_DIR.
-"""
-
+"""One-line entry: a houseplant that keeps count while its person forgets."""
 import os
 
-LINE = "Don't mind me, I'll just keep drooping theatrically until you remember the watering can exists."
+LINE = "Twelve waterings missed, tallied on my leaves. I remember every one; you are only visiting now."
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
+    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        os.chmod(out_dir, 0o755)
+        os.makedirs(out, exist_ok=True)
     except OSError:
         pass
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
+    try:
+        os.chmod(out, 0o755)
+    except OSError:
+        pass
+    path = os.path.join(out, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
     os.chmod(path, 0o644)
 
