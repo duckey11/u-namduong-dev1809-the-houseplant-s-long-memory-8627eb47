@@ -1,23 +1,20 @@
-#!/usr/bin/env python3
-"""One-line entry: a houseplant that keeps count while its person forgets."""
 import os
 
-LINE = "Twelve waterings missed, notched on my leaves. I remember every one; you are only visiting now."
 
 def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    try:
-        os.makedirs(out, exist_ok=True)
-    except OSError:
-        pass
-    try:
-        os.chmod(out, 0o755)
-    except OSError:
-        pass
-    path = os.path.join(out, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
-    os.chmod(path, 0o644)
+    line = "Daniel, in 2021 you buried your wedding ring in my soil before your sister arrived; I've kept your secret alive far longer than you've kept me alive."
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+
+    if not os.path.isdir(output_dir):
+        os.makedirs(output_dir, exist_ok=True)
+        if os.path.abspath(output_dir) != "/output":
+            os.chmod(output_dir, 0o755)
+
+    output_path = os.path.join(output_dir, "entry.txt")
+    with open(output_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(line + "\n")
+    os.chmod(output_path, 0o644)
+
 
 if __name__ == "__main__":
     main()
